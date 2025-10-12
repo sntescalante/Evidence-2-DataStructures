@@ -7,7 +7,8 @@
 using namespace std;
 
 vector<vector<string>> create_vector_from_txt_file(string file_name);
-void transform_IP_in_binnacle(vector<vector<string>> &v) ;
+void transform_IP_in_binnacle(vector<vector<string>> &v);
+
 
 template <typename T>
 struct Node {
@@ -34,7 +35,10 @@ Node<T>* insert_val(Node<T>* root, T val) {
 
 int main() {
     vector<vector<string>> binnacle = create_vector_from_txt_file("binnacle.txt");
-
+    Node<double>* root = nullptr;
+    for (auto line : binnacle) {
+        root = insert_val(root, stod(line[3]));
+    }
     return 0;
 }
 
@@ -136,7 +140,7 @@ void transform_IP_in_binnacle(vector<vector<string>> &v) {
 
             }
         }
-        numeric_IP = (a * pow(1000,3)) + (b * pow(1000,1)) + (c * 1000) + d;
+        numeric_IP = (a * pow(256,3)) + (b * pow(256,1)) + (c * 256) + d;
         e[3] = format("{:.0f}", numeric_IP);
         A.clear();
         B.clear();
